@@ -6,7 +6,7 @@
 |---|---|---|
 | **1. New papers** | Finds new papers and preprints by the lab (OpenAlex + arXiv). Adds them to the publication lists and drafts a news post. | Every Monday |
 | **2a. News submissions** | Lab members share news (awards, talks, new members, LinkedIn posts…) through a short form. LIAM turns each one into a draft news post. | Whenever someone submits |
-| **2b. News request email** | Emails the group asking for news, with a link to the form. | 1st of each month |
+<!--| **2b. News request email** | Emails the group asking for news, with a link to the form. | 1st of each month |-->
 
 **Nothing is published automatically.** Parts 1 and 2a open a **pull request**, a proposed change that a lab member reads, edits if needed and merges. Merging updates the website. Closing the pull request rejects the change.
 
