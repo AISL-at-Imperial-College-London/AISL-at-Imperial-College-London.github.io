@@ -197,6 +197,11 @@ def main() -> int:
         f"<p><b>Subject:</b> {html.escape(subject)}</p><hr>{body_html}</body></html>", encoding="utf-8")
     (args.out / "news_request_preview.txt").write_text(f"Subject: {subject}\n\n{text}", encoding="utf-8")
 
+    if backend == "preview" and args.to:
+        raise SystemExit(
+            "Test send skipped: news_request.backend in agent/config.yaml is 'preview', so no email "
+            "can be sent. Set up a sending method first (agent/README.md, section 6), then set "
+            "backend to 'graph' or 'smtp'. The preview was still saved under Artifacts.")
     if backend == "preview":
         print(f"Subject: {subject}\n\n{text}")
         log(f"Preview only, nothing sent. Wrote {args.out / 'news_request_preview.html'}")
