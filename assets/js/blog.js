@@ -46,12 +46,18 @@ async function loadBlog() {
                 linkHTML = `<a href="${newsItem.link}" class="news-link" target="_blank">Read more →</a>`;
             }
 
+            // Paper roundups are already HTML (headings and lists), which can't go inside a <p>
+            const description = newsItem.description || '';
+            const descriptionHTML = description.startsWith('<')
+                ? `<div class="news-body">${description}</div>`
+                : `<p>${description}</p>`;
+
             newsCard.innerHTML = `
                 ${imageHTML}
                 <div class="news-content">
                     <h3>${newsItem.title}</h3>
                     <p class="news-date">${newsItem.date}</p>
-                    <p>${newsItem.description}</p>
+                    ${descriptionHTML}
                     ${linkHTML}
                 </div>
             `;

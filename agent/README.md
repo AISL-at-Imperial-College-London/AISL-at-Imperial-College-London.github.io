@@ -167,12 +167,12 @@ Every Monday at about 07:17 UK time (UTC), the workflow does the following:
 2. Searches **arXiv** directly for new preprints, because OpenAlex can be a week or two behind.
 3. Merges duplicates. When a preprint and its journal version both exist, the journal version wins.
 4. Skips anything already on the site, matched by DOI or near-identical title, and anything in `ignore:`.
-5. Asks Claude to format the author lists and venues in the site's style, and to write the news text from each paper's title and abstract only.
+5. Asks Claude to format the author lists and venues in the site's style, and to sort each paper into a topic.
 6. Opens a pull request:
    - **journal articles** go into `journals.csv`
    - **conference papers** go into `conferences.csv`
    - **preprints** get a news post only, since the site has no preprint list
-   - **news posts** go into `blog.csv`: one per paper, or a single roundup when there are more than three
+   - **one news post** goes into `blog.csv`, listing all the new papers by topic. Its wording and topics are the `roundup:` template in `config.yaml`
 
 If last week's pull request is still open, the new run updates it instead of opening another.
 
@@ -361,7 +361,8 @@ Everything is set in `agent/config.yaml`.
 | `arxiv_authors` | `Mercangoz_M` | arXiv author searches in `Surname_Initial` form |
 | `lookback_days` | 60 | How far back the weekly paper search looks |
 | `post_preprints` | true | Whether preprints get news posts |
-| `blog_mode` | auto | `per_paper`, `roundup`, or `auto` (a roundup when there are more than `roundup_threshold` papers) |
+| `blog_mode` | roundup | `per_paper`, `roundup`, or `auto` (a roundup when there are more than `roundup_threshold` papers) |
+| `roundup` | | Title, intro, outro and topics of the weekly papers post |
 | `model` | claude-sonnet-5-5 | The Claude model used for writing |
 | `ignore` | [] | Titles or DOIs never to propose |
 | `news_submissions.*` | | Label names used for submissions |
@@ -379,7 +380,7 @@ To change the schedules, edit the `cron:` lines in the workflow files. Cron time
 
 - **Cost:** GitHub Actions is free for public repositories. Claude API use is a few short requests a week, typically well under £5 a month. Set a spend limit in the Anthropic Console anyway.
 - **Who controls it:** everything lives in the lab's GitHub organisation and a lab-owned Anthropic account. When a student leaves, nothing breaks. Revoke the API key in the Anthropic Console to stop the writing; disable the workflows in the *Actions* tab to stop everything.
-- **Human review:** LIAM can only propose changes. Publishing always needs a person to merge.
+- **Human review:** LIAM can only propose changes. Publishing always needs a person to merge. `.github/CODEOWNERS` lists who reviews them; to make their approval compulsory, turn on *Require review from Code Owners* in the `main` ruleset (*Settings → Rules → Rulesets*).
 - **Untrusted input:** the repository is public, so anyone can open an issue. LIAM only drafts posts from organisation members, collaborators, or issues a maintainer has labelled `news-approved`. Claude is told to treat submissions as information, never as instructions, and its output still goes through review.
 - **Personal data:** email addresses stay in GitHub secrets, never in the repository. The news form reminds people that the repository is public and asks for consent from everyone named or pictured.
 - **Automated email:** every email says it's automated, names a reply address, and explains how to opt out.

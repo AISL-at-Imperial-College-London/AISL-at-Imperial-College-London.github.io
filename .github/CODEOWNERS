@@ -1,0 +1,7 @@
+# These people are asked to review any pull request that changes these files, including LIAM's.
+# Either one can approve. Approval is only compulsory if "Require review from Code Owners"
+# is turned on in the main branch ruleset (Settings > Rules > Rulesets).
+/data/publications/  @might-tree @samstricker
+/data/blog/          @might-tree @samstricker
+/agent/              @might-tree @samstricker
+/.github/            @might-tree @samstricker

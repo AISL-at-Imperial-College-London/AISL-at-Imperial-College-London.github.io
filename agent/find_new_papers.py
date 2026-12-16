@@ -27,6 +27,7 @@ import argparse
 import csv
 import datetime as dt
 import difflib
+import html
 import io
 import json
 import os
@@ -65,7 +66,8 @@ def strip_accents(s: str) -> str:
 
 def norm_title(s: str) -> str:
     s = strip_accents(s or "").lower()
-    s = re.sub(r"<[^>]+>", "", s)          # stray HTML tags from publisher metadata
+    s = re.sub(r"<[^>]+>", "", s)          # HTML tags (publisher metadata, roundup posts)
+    s = html.unescape(s)                   # "P&amp;ID" in a roundup post must match "P&ID"
     return re.sub(r"[^a-z0-9]+", "", s)
 
 
@@ -306,8 +308,13 @@ def style_examples() -> dict:
     return {
         "journal": [r[:4] for r in read_csv(JOURNALS_CSV)[:6]],
         "conference": [r[:4] for r in read_csv(CONFERENCES_CSV)[:8]],
-        "blog": [r[:3] for r in read_csv(BLOG_CSV)[:3]],
+        "blog": prose_posts()[:3],
     }
+
+
+def prose_posts() -> list[list[str]]:
+    """Existing posts to use as writing examples; templated roundups (HTML) are left out."""
+    return [r[:3] for r in read_csv(BLOG_CSV) if len(r) > 2 and not r[2].lstrip().startswith("<")]
 
 
 # ----------------------------------------------------------------------------- formatting
@@ -346,22 +353,44 @@ def fix_pi_name(s: str) -> str:
     return re.sub(r"Mercangoz", "Mercangöz", s)
 
 
-def rule_based(papers: list[dict], today: dt.date, mode: str) -> dict:
+def keyword_topic(p: dict, topics: list[dict]) -> str:
+    """Pick a topic without Claude: most keyword matches in the title wins, ties go to the
+    topic lower in the list, and papers matching nothing go to the last topic."""
+    best, best_hits = topics[-1]["name"], 0
+    for t in topics:
+        hits = sum(bool(re.search(r"\b" + re.escape(k.lower()), p["title"].lower())) for k in t.get("keywords") or [])
+        if hits and hits >= best_hits:
+            best, best_hits = t["name"], hits
+    return best
+
+
+def roundup_post(papers: list[dict], entries: dict, cfg: dict) -> dict:
+    """Fill in the `roundup` template from agent/config.yaml. Empty topics are left out."""
+    tpl = cfg["roundup"]
+    intro = tpl["intro_single"] if len(papers) == 1 else tpl["intro"]
+    parts = [f"<p>{intro}</p>"]
+    for t in tpl["topics"]:
+        items = [f'<li><a href="{html.escape(p["url"])}" target="_blank" rel="noopener">{html.escape(p["title"], quote=False)}</a> '
+                 f'<span class="paper-venue">{html.escape(entries[i]["venue"], quote=False)}</span></li>'
+                 for i, p in enumerate(papers) if entries[i]["topic"] == t["name"]]
+        if items:
+            parts.append(f'<h4>{html.escape(t["name"], quote=False)}</h4><ul class="paper-list">{"".join(items)}</ul>')
+    if tpl.get("outro"):
+        parts.append(f"<p>{tpl['outro']}</p>")
+    return {"title": tpl["title"], "text": "".join(parts), "link": "", "paper_ids": list(range(len(papers)))}
+
+
+def rule_based(papers: list[dict], mode: str, cfg: dict) -> dict:
     entries = {}
     for i, p in enumerate(papers):
         entries[i] = {
             "authors": fix_pi_name(join_authors([format_name(a) for a in p["authors"]], p["kind"])),
             "venue": p["venue"],
+            "topic": keyword_topic(p, cfg["roundup"]["topics"]),
         }
     posts = []
     if mode == "roundup":
-        shown = papers[:5]
-        listing = "; ".join(f"“{p['title']}” ({p['venue']})" for p in shown)
-        more = f", and {len(papers) - len(shown)} more" if len(papers) > len(shown) else ""
-        text = (f"{len(papers)} new papers and preprints from the lab, including {listing}{more}. "
-                "See the Publications page for the full list.")
-        posts.append({"title": "New publications from AISL", "text": text,
-                      "link": "", "paper_ids": list(range(len(papers)))})
+        posts.append(roundup_post(papers, entries, cfg))
     else:
         for i, p in enumerate(papers):
             what = "New preprint" if p["kind"] == "preprint" else f"New paper in {p['venue']}"
@@ -380,7 +409,8 @@ Rules:
 - News posts: plain, friendly, factual English for a general audience; 2–3 sentences, at most about 70 words. Name the lab members involved (first and last name) when they are authors. Base every statement ONLY on the title and abstract provided; never invent results, numbers, collaborators, funding or significance claims. If there is no abstract, describe only what the title says. No hashtags, no emojis, no exclamation marks.
 - Post titles: short and descriptive (under ~12 words), not just the paper title repeated.
 - For a preprint, say it is a preprint on arXiv. For a published paper that also has a preprint, just describe the published paper.
-- Roundup mode: write exactly one post covering all papers, mentioning each briefly; leave its link empty."""
+- Topic: give every paper the one topic from `topics` that best describes its main contribution, using the topic descriptions.
+- Roundup mode: return an empty `posts` list. The post is built from a fixed template using your topics."""
 
 TOOL = {
     "name": "submit_website_update",
@@ -391,8 +421,9 @@ TOOL = {
             "entries": {"type": "array", "items": {"type": "object", "properties": {
                 "id": {"type": "integer"},
                 "authors": {"type": "string"},
-                "venue": {"type": "string"}},
-                "required": ["id", "authors", "venue"]}},
+                "venue": {"type": "string"},
+                "topic": {"type": "string", "description": "Exact name of one of the given topics"}},
+                "required": ["id", "authors", "venue", "topic"]}},
             "posts": {"type": "array", "items": {"type": "object", "properties": {
                 "title": {"type": "string"},
                 "text": {"type": "string"},
@@ -404,13 +435,15 @@ TOOL = {
 }
 
 
-def llm_format(papers: list[dict], today: dt.date, mode: str, model: str) -> dict:
+def llm_format(papers: list[dict], today: dt.date, mode: str, cfg: dict) -> dict:
     import anthropic
 
+    topics = cfg["roundup"]["topics"]
     payload = {
         "mode": mode,
         "today": today.isoformat(),
         "lab_members": lab_members(),
+        "topics": [{"name": t["name"], "description": t.get("description", "")} for t in topics],
         "style_examples_from_site": style_examples(),
         "papers": [{"id": i, "kind": p["kind"], "title": p["title"], "authors": p["authors"],
                     "venue": p["venue"], "date": p["date"], "abstract": p["abstract"][:2500]}
@@ -418,13 +451,13 @@ def llm_format(papers: list[dict], today: dt.date, mode: str, model: str) -> dic
     }
     client = anthropic.Anthropic()
     msg = client.messages.create(
-        model=model, max_tokens=4000, system=SYSTEM_PROMPT,
+        model=cfg.get("model", "claude-sonnet-5-5"), max_tokens=8000, system=SYSTEM_PROMPT,
         tools=[TOOL], tool_choice={"type": "tool", "name": TOOL["name"]},
         messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
     )
     out = next(b.input for b in msg.content if b.type == "tool_use")
 
-    fallback = rule_based(papers, today, mode)
+    fallback = rule_based(papers, mode, cfg)
     entries = {}
     for i, p in enumerate(papers):
         e = next((x for x in out.get("entries", []) if x.get("id") == i), None)
@@ -434,6 +467,10 @@ def llm_format(papers: list[dict], today: dt.date, mode: str, model: str) -> dic
         else:
             log(f"  using rule-based authors for: {p['title'][:60]}")
             entries[i] = fallback["entries"][i]
+        topic = (e or {}).get("topic")
+        entries[i]["topic"] = topic if topic in {t["name"] for t in topics} else fallback["entries"][i]["topic"]
+    if mode == "roundup":
+        return {"entries": entries, "posts": [roundup_post(papers, entries, cfg)]}
     posts = []
     for post in out.get("posts", []):
         ids = [i for i in post.get("paper_ids", []) if 0 <= i < len(papers)]
@@ -508,14 +545,14 @@ def main() -> int:
     used_llm = False
     if not args.no_llm and os.environ.get("ANTHROPIC_API_KEY"):
         try:
-            result = llm_format(papers, today, mode, cfg.get("model", "claude-sonnet-5-5"))
+            result = llm_format(papers, today, mode, cfg)
             used_llm = True
         except Exception as e:
             log(f"Claude call failed ({e}); using rule-based formatting instead.")
-            result = rule_based(papers, today, mode)
+            result = rule_based(papers, mode, cfg)
     else:
         log("No ANTHROPIC_API_KEY (or --no-llm): using rule-based formatting.")
-        result = rule_based(papers, today, mode)
+        result = rule_based(papers, mode, cfg)
 
     # 4. build rows
     journal_rows, conf_rows, blog_rows = [], [], []
@@ -574,17 +611,19 @@ def pr_body(papers, result, journal_rows, conf_rows, used_llm, since) -> str:
     for i, p in enumerate(papers):
         e = result["entries"][i]
         lines.append(f"- **{p['title']}**  ")
-        lines.append(f"  {e['authors']}. *{e['venue']}*, {p['date']}. {kinds[p['kind']]}. [link]({p['url']})")
+        lines.append(f"  {e['authors']}. *{e['venue']}*, {p['date']}. {kinds[p['kind']]}. Topic: {e['topic']}. [link]({p['url']})")
     lines += ["", f"### News posts ({len(result['posts'])})", ""]
     for post in result["posts"]:
         lines.append(f"> **{post['title']}**  ")
-        lines.append(f"> {post['text']}")
+        # a blank quoted line lets GitHub render a roundup's HTML as it will look on the site
+        lines.append(">\n> " + post["text"].replace("</h4>", "</h4>\n> ").replace("</ul>", "</ul>\n> "))
         lines.append("")
     lines += [
         "### Checklist for the reviewer",
         "- [ ] Each paper really is AISL work (OpenAlex occasionally mixes up authors)",
         "- [ ] Journal vs. conference placement is right",
         "- [ ] Author names and venue names look right",
+        "- [ ] Each paper is under the right topic",
         "- [ ] News text is accurate and says nothing the paper doesn't",
         "",
         f"<sub>Searched OpenAlex and arXiv for papers since {since}. "

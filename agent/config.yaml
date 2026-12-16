@@ -27,10 +27,33 @@ lookback_days: 60
 #   preprint   -> a news post only (the site has no preprint list)
 post_preprints: true
 
-# News posts: "per_paper" writes one post per paper, "roundup" writes a single post
-# listing all new papers, "auto" writes a roundup when more than `roundup_threshold` papers are new.
-blog_mode: auto
+# News posts: "roundup" writes a single post listing all new papers by topic, "per_paper" writes
+# one post per paper, "auto" writes a roundup when more than `roundup_threshold` papers are new.
+blog_mode: roundup
 roundup_threshold: 3
+
+# The roundup post. Edit the wording or topics here; topics with no new papers are left out.
+roundup:
+  title: "Latest papers from our group"
+  intro: "We've been busy! Here are some of the latest papers from our group."
+  intro_single: "We've been busy! Here is the latest paper from our group."   # used when there is only one
+  outro: 'See the <a href="publications.html">Publications page</a> for more of our work.'
+  # Claude sorts papers using the descriptions. Without an API key, the keywords are matched
+  # against titles instead: most matches wins, and a tie goes to the topic lower in the list.
+  # Papers that match nothing go under the last topic.
+  topics:
+    - name: "Optimization"
+      description: "Optimization methods and their applications, including Bayesian optimization and design of experiments"
+      keywords: ["optimization", "optimisation", "optimal", "pareto", "scheduling"]
+    - name: "Control"
+      description: "Process control and operation: MPC, fault-tolerant control, power management. Not work that is mainly about LLMs, agents or reinforcement learning"
+      keywords: ["control", "mpc", "power management", "flexible operation"]
+    - name: "Autonomous Agents and AI"
+      description: "LLMs, AI agents, knowledge graphs and reinforcement learning for autonomous operation"
+      keywords: ["agent", "llm", "language model", "reinforcement learning", "knowledge graph", "autonomous"]
+    - name: "Modelling, Monitoring and Design"
+      description: "Process modelling, machine-learning surrogates, forecasting, monitoring and process design; also anything that fits nowhere else"
+      keywords: []
 
 # Claude model used to format entries and write the news text.
 model: claude-sonnet-5-5
