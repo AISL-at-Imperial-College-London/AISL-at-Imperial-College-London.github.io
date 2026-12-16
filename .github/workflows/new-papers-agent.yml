@@ -1,0 +1,65 @@
+# LIAM (Lab Information & Announcements Manager), the AISL website agent: every Monday, look for new lab papers and open a pull request
+# that adds them to the publication lists and drafts a news post.
+# Nothing goes live until someone reviews and merges the pull request.
+name: "LIAM: new papers"
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"        # Mondays 07:17 UTC
+  workflow_dispatch:             # "Run workflow" button on the Actions tab
+    inputs:
+      lookback_days:
+        description: "Look back this many days (blank = value in agent/config.yaml)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: new-papers-agent
+  cancel-in-progress: false
+
+jobs:
+  find-papers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r agent/requirements.txt
+
+      - name: Look for new papers
+        id: agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
+          LOOKBACK: ${{ inputs.lookback_days }}
+        run: |
+          if [[ "$LOOKBACK" =~ ^[0-9]+$ ]]; then
+            python agent/find_new_papers.py --pr-body "$RUNNER_TEMP/pr_body.md" --lookback-days "$LOOKBACK"
+          else
+            python agent/find_new_papers.py --pr-body "$RUNNER_TEMP/pr_body.md"
+          fi
+
+      - name: Open or update the pull request
+        if: steps.agent.outputs.changes == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: liam/new-papers
+          delete-branch: true
+          add-paths: |
+            data/publications/journals.csv
+            data/publications/conferences.csv
+            data/blog/blog.csv
+            agent/posted.json
+          commit-message: "Add ${{ steps.agent.outputs.count }} new paper(s) found by LIAM"
+          title: "LIAM: new papers for the website (${{ steps.agent.outputs.count }})"
+          body-path: ${{ runner.temp }}/pr_body.md
+          labels: liam

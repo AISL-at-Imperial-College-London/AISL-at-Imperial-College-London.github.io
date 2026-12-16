@@ -1,0 +1,69 @@
+# LIAM (Lab Information & Announcements Manager), the AISL website agent: settings. Edit this file on GitHub to change what LIAM does; no code changes needed.
+#
+# ============================================================================
+# Part 1: new papers (weekly, .github/workflows/new-papers-agent.yml)
+# ============================================================================
+
+# People whose papers should appear on the website, found by ORCID through OpenAlex
+# (OpenAlex covers ScienceDirect/Elsevier, IEEE, Wiley, ACS, arXiv and most other publishers).
+# Almost every lab paper includes the PI, so the PI alone catches nearly everything.
+# Add a member here only if they publish lab work without the PI as an author.
+orcids:
+  - "0000-0002-4449-0414"   # Mehmet Mercangöz
+
+# arXiv is searched directly too, because OpenAlex can take a week or two to pick up new preprints.
+# arXiv has no ORCID search, so this is an author-name search: results are kept only if
+# one of the ORCID people above is a named author (checked by surname + first initial).
+arxiv_authors:
+  - "Mercangoz_M"
+
+# Only papers published within this many days are considered. Older papers missing
+# from the site can be added by hand, or by running the workflow once with a larger value.
+lookback_days: 60
+
+# Where each kind of paper goes.
+#   journal    -> data/publications/journals.csv  + a news post
+#   conference -> data/publications/conferences.csv + a news post
+#   preprint   -> a news post only (the site has no preprint list)
+post_preprints: true
+
+# News posts: "per_paper" writes one post per paper, "roundup" writes a single post
+# listing all new papers, "auto" writes a roundup when more than `roundup_threshold` papers are new.
+blog_mode: auto
+roundup_threshold: 3
+
+# Claude model used to format entries and write the news text.
+model: claude-sonnet-5-5
+
+# Titles or DOIs LIAM should never propose (one per line, case-insensitive).
+# Add a paper here if a pull request suggested it and you don't want it on the site.
+ignore: []
+
+# ============================================================================
+# Part 2a: news submissions -> draft posts (.github/workflows/news-submissions-agent.yml)
+# ============================================================================
+news_submissions:
+  label: news-submission        # issues with this label are news submissions
+  drafted_label: news-drafted   # added once a post has been drafted
+  approved_label: news-approved # a maintainer adds this to trust a submission from a non-member
+
+# ============================================================================
+# Part 2b: monthly "any news?" email (.github/workflows/news-request-email.yml)
+# ============================================================================
+news_request:
+  # preview = build the email but send nothing (safe default while testing)
+  # graph   = send from an Imperial (Microsoft 365) mailbox via Microsoft Graph
+  # smtp    = send from any mailbox that allows SMTP sign-in
+  backend: preview
+
+  # Where people submit news. Leave blank to use this repo's "Share lab news" GitHub form.
+  # If you set up the Microsoft Forms route (see README), paste the form's share link here.
+  form_url: ""
+
+  site_url: "https://aisl-at-imperial-college-london.github.io/"
+
+  # Shown in the email and used as its Reply-To. Use a real address that someone reads.
+  contact: ""
+
+  deadline_days: 10          # "please share by ..." date, this many days after sending
+  recent_updates_days: 45    # list news posts from this many days back in the email

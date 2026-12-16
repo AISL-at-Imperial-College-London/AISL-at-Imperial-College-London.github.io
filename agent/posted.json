@@ -1,0 +1,122 @@
+[
+ {
+  "title": "A human‐in‐the‐loop Bayesian optimization framework for constraint‐aware bioprocess development",
+  "doi": "https://doi.org/10.1002/aic.70725",
+  "kind": "journal",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "Power Management of Electrically Driven Centrifugal Compressors for Flexible Operation",
+  "doi": "https://doi.org/10.48550/arxiv.2611.18322",
+  "kind": "preprint",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "Uncertainty-Aware Hybrid Offline Reinforcement Learning with Online Action Selection Enabled by Sparse Gaussian-Process Critics",
+  "doi": "https://doi.org/10.48550/arxiv.2611.14374",
+  "kind": "preprint",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "OperAItor: An Agentic Framework for Fault-Tolerant Operation of Chemical Processes",
+  "doi": "https://doi.org/10.48550/arxiv.2611.05179",
+  "kind": "preprint",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "Physics-informed symbolic regression for data-efficient kinetic model discovery",
+  "doi": "https://doi.org/10.1016/j.compchemeng.2026.109918",
+  "kind": "journal",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "A computationally efficient Gaussian process framework for intelligent chemical process modeling",
+  "doi": "https://doi.org/10.1016/j.cjche.2026.09.005",
+  "kind": "journal",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "From detection to action: Using LLM agents for Fault-Tolerant Control",
+  "doi": "https://doi.org/10.1016/j.jprocont.2026.103855",
+  "kind": "journal",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "An LLM-Driven Workflow for Automated Process Control Strategy Generation and Tuning from Dynamic Process Models",
+  "doi": "https://doi.org/10.1109/etfa68377.2026.11725005",
+  "kind": "conference",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "Safety-aware load sharing in compressor stations using constrained Bayesian optimization",
+  "doi": "https://doi.org/10.1016/j.compchemeng.2026.109865",
+  "kind": "journal",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "System-level design and thermal operability assessment of an onboard NH3 cracking process for NH3–H2 fuelled aeroengines",
+  "doi": "https://doi.org/10.1016/j.cherd.2026.08.031",
+  "kind": "journal",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "An uncertainty calibration framework for process monitoring with autoencoders",
+  "doi": "https://doi.org/10.1016/j.jprocont.2026.103807",
+  "kind": "journal",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "ADMITBench: A Safety-Governed Reference Framework for Evaluating the Admissibility of Industrial LLM Advisories",
+  "doi": "https://doi.org/10.48550/arxiv.2608.03866",
+  "kind": "preprint",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "A Two-Stage Reflection and Reprompting Framework for LLM-Based Solution of Petri Net Reachability Problems in Industrial Applications",
+  "doi": "https://doi.org/10.1109/ccta62090.2026.11684171",
+  "kind": "conference",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "Closed-Loop Control with Rule-Aligned Small Language Models and Multi-Agent Self-Correction",
+  "doi": "https://doi.org/10.1109/ccta62090.2026.11684321",
+  "kind": "conference",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "A k-nearest neighbours framework with Trajectory-Embedded Decay for cycle-time forecasting in temperature swing adsorption",
+  "doi": "https://doi.org/10.1016/j.dche.2026.100323",
+  "kind": "journal",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "A Tutorial on Autonomous Fault-Tolerant Control Using Knowledge-Grounded LLM Agents",
+  "doi": "https://doi.org/10.48550/arxiv.2606.31635",
+  "kind": "preprint",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "Automating Cause-Effect Specification with Knowledge Graphs and Large Language Models",
+  "doi": "https://doi.org/10.48550/arxiv.2606.31614",
+  "kind": "preprint",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "Pareto Front Guided Sampling for Efficient Bioprocess Experimentation",
+  "doi": "https://doi.org/10.69997/sct.137011",
+  "kind": "conference",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "From P&ID Drawings to Process Graphs: A Multimodal Language Model Approach",
+  "doi": "https://doi.org/10.69997/sct.198584",
+  "kind": "conference",
+  "proposed": "2026-12-09"
+ },
+ {
+  "title": "Forecasting Time-to-Cyclic Steady State in Periodic Bioprocesses via a Multi-Feature k-Nearest Neighbours Framework",
+  "doi": "https://doi.org/10.69997/sct.131945",
+  "kind": "conference",
+  "proposed": "2026-12-09"
+ }
+]

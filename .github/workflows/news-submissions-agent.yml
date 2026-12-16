@@ -1,0 +1,79 @@
+# LIAM (Lab Information & Announcements Manager), the AISL website agent: when a lab member submits news (an issue labelled "news-submission"),
+# draft a news post and open a pull request. Nothing goes live until someone merges it.
+name: "LIAM: news submissions"
+
+on:
+  issues:
+    types: [opened, labeled]
+  schedule:
+    - cron: "41 7 * * *"        # daily sweep, in case an event was missed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: news-submissions-agent
+  cancel-in-progress: false
+
+jobs:
+  draft-news:
+    # Only react to issue events that concern news submissions.
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.action == 'opened' && (contains(github.event.issue.labels.*.name, 'news-submission') || startsWith(github.event.issue.title, '[News]'))) ||
+      (github.event.action == 'labeled' && (github.event.label.name == 'news-submission' || github.event.label.name == 'news-approved'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r agent/requirements.txt
+
+      - name: Draft news posts from submissions
+        id: agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python agent/news_from_submissions.py --pr-body "$RUNNER_TEMP/news_pr_body.md"
+
+      - name: Open the pull request
+        id: pr
+        if: steps.agent.outputs.changes == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: liam/news-${{ github.run_id }}
+          delete-branch: true
+          add-paths: |
+            data/blog/blog.csv
+            assets/images/news
+          commit-message: "Add ${{ steps.agent.outputs.count }} news post(s) drafted by LIAM from submissions"
+          title: "LIAM: news posts for the website (${{ steps.agent.outputs.count }})"
+          body-path: ${{ runner.temp }}/news_pr_body.md
+          labels: liam
+
+      - name: Mark submissions as drafted
+        if: steps.agent.outputs.issues != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUES: ${{ steps.agent.outputs.issues }}
+          SKIPPED: ${{ steps.agent.outputs.skipped }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create news-drafted --color BFD4F2 --description "LIAM has drafted a post" 2>/dev/null || true
+          for n in $ISSUES; do
+            gh issue edit "$n" --add-label news-drafted
+            if [[ " $SKIPPED " == *" $n "* ]]; then
+              gh issue comment "$n" --body "LIAM didn't turn this into a news post (the reason is in the [run log]($RUN_URL)). A maintainer can remove the \`news-drafted\` label to try again."
+            else
+              gh issue comment "$n" --body "Thanks! A draft news post is ready for review: $PR_URL. This issue will close when the post is published."
+            fi
+          done

@@ -1,0 +1,66 @@
+# LIAM (Lab Information & Announcements Manager), the AISL website agent: on the 1st of each month, email the group asking for news.
+# Until a sending method is set up (news_request.backend in agent/config.yaml), this only
+# builds a preview you can download from the run page. Nothing is sent.
+name: "LIAM: monthly news request email"
+
+on:
+  schedule:
+    - cron: "23 8 1 * *"        # 1st of every month, 08:23 UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = build the email only; test = send to the address below only; send = send to the whole group"
+        type: choice
+        options: [preview, test, send]
+        default: preview
+      test_to:
+        description: "Address for a test send (used with mode = test)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r agent/requirements.txt
+
+      - name: Build and send the email
+        env:
+          MODE: ${{ inputs.mode || 'scheduled' }}
+          TEST_TO: ${{ inputs.test_to }}
+          NEWS_RECIPIENTS: ${{ secrets.NEWS_RECIPIENTS }}
+          MAIL_SENDER: ${{ secrets.MAIL_SENDER }}
+          MS_TENANT_ID: ${{ secrets.MS_TENANT_ID }}
+          MS_CLIENT_ID: ${{ secrets.MS_CLIENT_ID }}
+          MS_CLIENT_SECRET: ${{ secrets.MS_CLIENT_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: |
+          OUT="$RUNNER_TEMP/email"
+          case "$MODE" in
+            preview)   python agent/send_news_request.py --backend preview --out "$OUT" ;;
+            test)      if [ -z "$TEST_TO" ]; then echo "::error::Give an address in test_to"; exit 1; fi
+                       python agent/send_news_request.py --to "$TEST_TO" --out "$OUT" ;;
+            send|scheduled) python agent/send_news_request.py --out "$OUT" ;;
+          esac
+
+      - name: Keep a copy of the email
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: news-request-email
+          path: ${{ runner.temp }}/email/
+          if-no-files-found: ignore

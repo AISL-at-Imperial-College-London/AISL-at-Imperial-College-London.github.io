@@ -1,0 +1,301 @@
+[
+ {
+  "source": "openalex",
+  "title": "A human‐in‐the‐loop Bayesian optimization framework for constraint‐aware bioprocess development",
+  "authors": [
+   "Samuel Stricker",
+   "Claus Wirnsperger",
+   "Alessandro Buttè",
+   "Laura M. Helleckes",
+   "Gonzalo Guillén Gosalbez",
+   "Ehecatl Antonio del Rio‐Chanona",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-11-13",
+  "oa_type": "article",
+  "venue": "AIChE Journal",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1002/aic.70725",
+  "url": "https://doi.org/10.1002/aic.70725",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "Power Management of Electrically Driven Centrifugal Compressors for Flexible Operation",
+  "authors": [
+   "Alp Albay",
+   "Tak Lam Fok",
+   "Niklaus Hung",
+   "Maiken Omtveit",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-11-13",
+  "oa_type": "preprint",
+  "venue": "arXiv",
+  "venue_type": "repository",
+  "doi": "https://doi.org/10.48550/arxiv.2611.18322",
+  "url": "https://arxiv.org/abs/2611.18322",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "Uncertainty-Aware Hybrid Offline Reinforcement Learning with Online Action Selection Enabled by Sparse Gaussian-Process Critics",
+  "authors": [
+   "Marco Chan",
+   "Christos Evripidou",
+   "Liqiu Dong",
+   "Benoît Chachuat",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-11-10",
+  "oa_type": "preprint",
+  "venue": "arXiv",
+  "venue_type": "repository",
+  "doi": "https://doi.org/10.48550/arxiv.2611.14374",
+  "url": "https://arxiv.org/abs/2611.14374",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "OperAItor: An Agentic Framework for Fault-Tolerant Operation of Chemical Processes",
+  "authors": [
+   "Javal Vyas",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-11-03",
+  "oa_type": "preprint",
+  "venue": "arXiv",
+  "venue_type": "repository",
+  "doi": "https://doi.org/10.48550/arxiv.2611.05179",
+  "url": "https://arxiv.org/abs/2611.05179",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "Physics-informed symbolic regression for data-efficient kinetic model discovery",
+  "authors": [
+   "Miguel Ángel de Carvalho Servia",
+   "Ammar Ali",
+   "Ilya Orson Sandoval",
+   "King Kuok (Mimi) Hii",
+   "Klaus Hellgardt",
+   "Dongda Zhang",
+   "Mehmet Mercangöz",
+   "Ehecatl Antonio del Rio Chanona"
+  ],
+  "date": "2026-10-17",
+  "oa_type": "article",
+  "venue": "Computers & Chemical Engineering",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1016/j.compchemeng.2026.109918",
+  "url": "https://doi.org/10.1016/j.compchemeng.2026.109918",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "A computationally efficient Gaussian process framework for intelligent chemical process modeling",
+  "authors": [
+   "Liqiu Dong",
+   "Zhongtao Shang",
+   "Mehmet Mercangöz",
+   "Yiyang Dai",
+   "Zhihong Yuan",
+   "Lifeng Zhang"
+  ],
+  "date": "2026-09-23",
+  "oa_type": "article",
+  "venue": "Chinese Journal of Chemical Engineering",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1016/j.cjche.2026.09.005",
+  "url": "https://doi.org/10.1016/j.cjche.2026.09.005",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "From detection to action: Using LLM agents for Fault-Tolerant Control",
+  "authors": [
+   "Javal Vyas",
+   "Milapji Singh Gill",
+   "Artan Markaj",
+   "Felix Gehlhoff",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-09-19",
+  "oa_type": "article",
+  "venue": "Journal of Process Control",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1016/j.jprocont.2026.103855",
+  "url": "https://doi.org/10.1016/j.jprocont.2026.103855",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "An LLM-Driven Workflow for Automated Process Control Strategy Generation and Tuning from Dynamic Process Models",
+  "authors": [
+   "Ari Luna Rueda",
+   "Eike Cramer",
+   "Klaus Hellgardt",
+   "Mehmet Mercangoz"
+  ],
+  "date": "2026-09-01",
+  "oa_type": "conference-paper",
+  "venue": "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)",
+  "venue_type": "conference",
+  "doi": "https://doi.org/10.1109/etfa68377.2026.11725005",
+  "url": "https://doi.org/10.1109/etfa68377.2026.11725005",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "Safety-aware load sharing in compressor stations using constrained Bayesian optimization",
+  "authors": [
+   "Liqiu Dong",
+   "Mohamed Becha",
+   "Johannes Köhler",
+   "Marta Zagorowska",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-08-29",
+  "oa_type": "article",
+  "venue": "Computers & Chemical Engineering",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1016/j.compchemeng.2026.109865",
+  "url": "https://doi.org/10.1016/j.compchemeng.2026.109865",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "System-level design and thermal operability assessment of an onboard NH3 cracking process for NH3–H2 fuelled aeroengines",
+  "authors": [
+   "Siyu Guo",
+   "Sida Chai",
+   "Haiyang Jiang",
+   "Ziheng Zhao",
+   "Qiushi Hua",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-08-29",
+  "oa_type": "article",
+  "venue": "Chemical Engineering Research and Design",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1016/j.cherd.2026.08.031",
+  "url": "https://doi.org/10.1016/j.cherd.2026.08.031",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "An uncertainty calibration framework for process monitoring with autoencoders",
+  "authors": [
+   "Jiaxin Yu",
+   "Mehmet Mercangöz",
+   "S. Joe Qin"
+  ],
+  "date": "2026-08-14",
+  "oa_type": "article",
+  "venue": "Journal of Process Control",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1016/j.jprocont.2026.103807",
+  "url": "https://doi.org/10.1016/j.jprocont.2026.103807",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "ADMITBench: A Safety-Governed Reference Framework for Evaluating the Admissibility of Industrial LLM Advisories",
+  "authors": [
+   "Yash Misra",
+   "Javal Vyas",
+   "Siddharth Gutta",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-08-04",
+  "oa_type": "preprint",
+  "venue": "arXiv",
+  "venue_type": "repository",
+  "doi": "https://doi.org/10.48550/arxiv.2608.03866",
+  "url": "https://arxiv.org/abs/2608.03866",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "A Two-Stage Reflection and Reprompting Framework for LLM-Based Solution of Petri Net Reachability Problems in Industrial Applications",
+  "authors": [
+   "Ruimin Hu",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-08-01",
+  "oa_type": "conference-paper",
+  "venue": "IEEE Conference on Control Technology and Applications (CCTA)",
+  "venue_type": "conference",
+  "doi": "https://doi.org/10.1109/ccta62090.2026.11684171",
+  "url": "https://doi.org/10.1109/ccta62090.2026.11684171",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "Closed-Loop Control with Rule-Aligned Small Language Models and Multi-Agent Self-Correction",
+  "authors": [
+   "Yuchen Wang",
+   "Javal Vyas",
+   "Tong Liu",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-08-01",
+  "oa_type": "conference-paper",
+  "venue": "IEEE Conference on Control Technology and Applications (CCTA)",
+  "venue_type": "conference",
+  "doi": "https://doi.org/10.1109/ccta62090.2026.11684321",
+  "url": "https://doi.org/10.1109/ccta62090.2026.11684321",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "A k-nearest neighbours framework with Trajectory-Embedded Decay for cycle-time forecasting in temperature swing adsorption",
+  "authors": [
+   "Yasser Algoufily",
+   "Francesco Borghesan",
+   "Diederik Vanhoutte",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-07-01",
+  "oa_type": "article",
+  "venue": "Digital Chemical Engineering",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1016/j.dche.2026.100323",
+  "url": "https://doi.org/10.1016/j.dche.2026.100323",
+  "abstract": ""
+ },
+ {
+  "source": "openalex",
+  "title": "HOFLON: Hybrid Offline Learning and Online Optimization for process start-up and grade-transition control",
+  "authors": [
+   "Alex Durkin",
+   "Jonas Stolte",
+   "Mehmet Mercangöz"
+  ],
+  "date": "2026-03-01",
+  "oa_type": "article",
+  "venue": "Computers & Chemical Engineering",
+  "venue_type": "journal",
+  "doi": "https://doi.org/10.1016/j.compchemeng.2026.109566",
+  "url": "https://doi.org/10.1016/j.compchemeng.2026.109566",
+  "abstract": ""
+ },
+ {
+  "source": "arxiv",
+  "title": "From Detection to Action: Using LLM Agents for Fault-Tolerant Control",
+  "authors": [
+   "Javal Vyas",
+   "Milapji Singh Gill",
+   "Artan Markaj",
+   "Felix Gehlhoff",
+   "Mehmet Mercangoz"
+  ],
+  "date": "2026-07-02",
+  "oa_type": "preprint",
+  "venue": "arXiv",
+  "venue_type": "repository",
+  "doi": "https://doi.org/10.48550/arXiv.2607.00001",
+  "url": "https://arxiv.org/abs/2607.00001",
+  "abstract": ""
+ }
+]

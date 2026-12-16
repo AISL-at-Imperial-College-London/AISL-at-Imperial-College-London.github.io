@@ -1,0 +1,82 @@
+name: Share lab news
+description: Tell us about a paper, award, talk, new member, event or LinkedIn post for the AISL website.
+title: "[News] "
+labels: ["news-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! LIAM, our website agent, will draft a short news post from this and open a pull request.
+        A lab member reviews every post before it goes on the website.
+        **This repository is public**, so please don't include anything you wouldn't want on the website.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of news is it?
+      options:
+        - Paper or preprint
+        - Award or prize
+        - Talk, poster or conference
+        - New member or visitor
+        - PhD defence or graduation
+        - Funding or project
+        - Outreach or event
+        - LinkedIn post
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: headline
+    attributes:
+      label: Headline
+      description: One line. For example "Javal wins best paper award at IFAC 2026".
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What happened, who was involved, when and where. A few sentences is plenty. LIAM will only use what you write here.
+    validations:
+      required: true
+
+  - type: input
+    id: people
+    attributes:
+      label: Lab members involved
+      description: Names as they appear on the People page.
+
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: When it happened, if not today. For example "November 20, 2026".
+
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Paper, LinkedIn post, event page or news article (optional).
+
+  - type: textarea
+    id: linkedin_text
+    attributes:
+      label: LinkedIn post text
+      description: If this is a LinkedIn post, paste its text here. LIAM can't open LinkedIn links, so it needs the text.
+
+  - type: textarea
+    id: image
+    attributes:
+      label: Photo (optional)
+      description: Drag a photo in here. Only add photos that everyone pictured is happy to have on the website.
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: Everyone named or pictured is happy for this to appear on the AISL website.
+          required: true

@@ -1,4 +1,10 @@
 Title, Authors, Conference, Year, Link
+"An LLM-Driven Workflow for Automated Process Control Strategy Generation and Tuning from Dynamic Process Models","A. L. Rueda, E. Cramer, K. Hellgardt, and M. Mercangöz","IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)","2026","https://doi.org/10.1109/etfa68377.2026.11725005"
+"A Two-Stage Reflection and Reprompting Framework for LLM-Based Solution of Petri Net Reachability Problems in Industrial Applications","R. Hu and M. Mercangöz","IEEE Conference on Control Technology and Applications (CCTA)","2026","https://doi.org/10.1109/ccta62090.2026.11684171"
+"Closed-Loop Control with Rule-Aligned Small Language Models and Multi-Agent Self-Correction","Y. Wang, J. Vyas, T. Liu, and M. Mercangöz","IEEE Conference on Control Technology and Applications (CCTA)","2026","https://doi.org/10.1109/ccta62090.2026.11684321"
+"Pareto Front Guided Sampling for Efficient Bioprocess Experimentation","S. Stricker, L. F. dos Santos, C. Wirnsperger, A. Butté, E. A. del Rio‐Chanona, M. Mercangöz, and G. Guillén‐Gosálbez","Systems and Control Transactions","2026","https://doi.org/10.69997/sct.137011"
+"From P&ID Drawings to Process Graphs: A Multimodal Language Model Approach","B. Zhu, S. Duong, J. Vyas, and M. Mercangöz","Systems and Control Transactions","2026","https://doi.org/10.69997/sct.198584"
+"Forecasting Time-to-Cyclic Steady State in Periodic Bioprocesses via a Multi-Feature k-Nearest Neighbours Framework","Y. Algoufily, F. Michalopoulou, M. M. Papathanasiou, and M. Mercangöz","Systems and Control Transactions","2026","https://doi.org/10.69997/sct.131945"
 "Design of Multi-Level Pumped Thermal Energy Storage Systems for Coupled Industrial Heat Supply","A. Albay, J. Adeyemi, S. Mahendren, and M. Mercangöz","ASME Turbo Expo","2025",""
 "Optimizing Parallel Gas Compressor Operations Under Flow Disturbances","L. Dong, M. Zagorowska, and M. Mercangöz","IFAC-PapersOnLine","2025",""
 "Predictive Modelling of Desiccant Drying Processes Using Multi-Feature k-Nearest Neighbours Algorithm","Y. Algoufily, F. Borghesan, and M. Mercangöz","IFAC-PapersOnLine","2025",""
