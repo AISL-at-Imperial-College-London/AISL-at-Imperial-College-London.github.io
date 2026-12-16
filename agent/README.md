@@ -23,7 +23,7 @@
 ## Contents
 
 1. [What's in this folder](#1-whats-in-this-folder)
-2. [Setup, step by step](#2-setup-step-by-step) ← start here
+2. [Setup, step by step](#2-setup-step-by-step)
 3. [Testing it](#3-testing-it)
 4. [Part 1: new papers](#4-part-1-new-papers)
 5. [Part 2a: news submissions](#5-part-2a-news-submissions)
