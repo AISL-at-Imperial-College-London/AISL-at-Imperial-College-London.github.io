@@ -35,7 +35,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from find_new_papers import (BLOG_CSV, CONFIG, ROOT, csv_row, ensure_blog_link_column,  # noqa: E402
-                             insert_rows_after_header, lab_members, log, one_line, pretty_date,
+                             insert_rows_after_header, lab_members, log, one_line, pretty_date, prose_posts,
                              read_csv, set_output)
 
 IMAGES_DIR = ROOT / "assets/images/news"
@@ -175,7 +175,7 @@ def llm_posts(subs: list[dict], model: str, today: dt.date) -> dict[int, dict]:
     payload = {
         "today": today.isoformat(),
         "lab_members": lab_members(),
-        "examples_of_existing_posts": [r[:3] for r in read_csv(BLOG_CSV)[:3]],
+        "examples_of_existing_posts": prose_posts()[:3],
         "submissions": [{"id": i, **{k: v for k, v in s["fields"].items() if k != "image"}}
                         for i, s in enumerate(subs)],
     }

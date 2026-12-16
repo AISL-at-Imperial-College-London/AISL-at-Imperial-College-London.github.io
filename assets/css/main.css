@@ -254,6 +254,34 @@ main {
     margin-bottom: 1rem;
 }
 
+.news-body h4 {
+    color: #1e3c72;
+    margin: 1.25rem 0 0.5rem;
+}
+
+.news-body .paper-list {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.news-body .paper-list li {
+    margin-bottom: 0.5rem;
+}
+
+.news-body a {
+    color: #1e3c72;
+}
+
+.news-body a:hover {
+    color: #ff9500;
+}
+
+.news-body .paper-venue {
+    color: #666;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
 .btn-link {
     color: #ff9500;
     text-decoration: none;
